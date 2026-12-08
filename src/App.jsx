@@ -31,7 +31,7 @@ function useTyping(text, typeMs = 70, delMs = 35, pause = 1800) {
 function useRoleCycle() {
   const [index, setIndex] = useState(0)
   const role = ROLES[index]
-  const typed = useTyping(role, 50, 28, 1300)
+const typed = useTyping(role, 110, 60, 2200)
   useEffect(() => {
     const id = setTimeout(() => setIndex(i => (i + 1) % ROLES.length), 50 * role.length + 28 * role.length + 1300 + 300)
     return () => clearTimeout(id)
@@ -51,7 +51,7 @@ function Reveal({ children, id, className = '' }) {
 }
 
 export default function App() {
-  const name = useTyping(NAME, 70, 35, 1800)
+const name = useTyping(NAME, 130, 70, 2400)
   const role = useRoleCycle()
   const [menuOpen, setMenuOpen] = useState(false)
   const year = new Date().getFullYear()
@@ -78,7 +78,10 @@ export default function App() {
 
       <header className="hero wrap">
         <div className="eyebrow">&gt; hello, world</div>
-        <h1>{name}<span className="cursor">|</span></h1>
+        <h1 className="name">
+          <span className="ghost" aria-hidden="true">{NAME}</span>
+          <span className="typed">{name}<span className="cursor">|</span></span>
+        </h1>
         <div className="role">{role}</div>
         <p className="bio">I measure where software spends its cycles, then make it faster and more predictable. Working across CPU architecture, assembly, C++, and Rust.</p>
         <div className="cta">
